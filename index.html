@@ -13,14 +13,17 @@
     <title>Newsletter sign-up form with success message</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-[var(--Blue-700)] w-[375px] sm:w-[1440px]">
+  <body
+    class="bg-[var(--Blue-700)] min-h-screen flex items-center justify-center"
+  >
+    <!-- main form -->
     <div
-      class="w-full sm:w-[960px] sm:mx-auto sm:my-[150px] flex sm:flex-row flex-col bg-[var(--White)] sm:justify-between sm:p-[20px] rounded-[15px] items-center"
+      class="form-card w-[375px] sm:w-[960px] flex sm:flex-row flex-col bg-[var(--White)] sm:justify-between sm:p-[20px] rounded-[15px] items-center overflow-hidden"
     >
       <img
         src="./assets/images/illustration-sign-up-mobile.svg"
         alt=""
-        class="sm:hidden block"
+        class="sm:hidden block w-full"
       />
       <div class="w-full sm:w-[50%] p-[30px] flex flex-col gap-6">
         <div class="flex flex-col gap-[15px]">
@@ -54,19 +57,30 @@
           </div>
         </div>
 
-        <form action="" class="flex flex-col gap-[15px]">
+        <form action="" class="contactForm flex flex-col gap-[15px]">
           <div class="flex flex-col gap-[5px] items-start">
-            <label class="text-[14px] font-bold text-[var(--Blue-800)]" for=""
-              >Email address</label
-            >
+            <div class="flex justify-between w-full">
+              <label
+                class="text-[14px] font-bold text-[var(--Blue-800)]"
+                for="email"
+              >
+                Email address
+              </label>
+              <span
+                class="error-msg text-[14px] font-bold text-[var(--Red)]"
+                style="display: none"
+              >
+                Valid email required
+              </span>
+            </div>
             <input
               type="email"
               placeholder="email@company.com"
-              class="border-1 border-[var(--Grey)] w-full p-6 rounded-[10px] placeholder:text-[var(--Grey) placholder:text-[16px]] hover:border-[var(--Blue-800)] hover:text-[var(--Blue-800)] cursor-pointer"
+              class="email-input border border-[var(--Grey)] w-full p-4 rounded-[10px] placeholder:text-[var(--Grey)] cursor-pointer outline-none transition-all"
             />
           </div>
           <button
-            class="text-white font-bold p-6 rounded-[10px] cursor-pointer bg-[var(--Blue-800)]"
+            class="subscribe-btn text-white font-bold p-4 rounded-[10px] cursor-pointer bg-[var(--Blue-800)] transition-all"
             type="submit"
           >
             Subscribe to monthly newsletter
@@ -74,17 +88,42 @@
         </form>
       </div>
 
-      <!-- ==================================== -->
       <img
         src="./assets/images/illustration-sign-up-desktop.svg"
         alt=""
-        class="hidden sm:block"
+        class="hidden sm:block sm:w-[45%] rounded-[12px]"
       />
     </div>
 
-    <!-- Success message start -->
-    <!-- Thanks for subscribing! A confirmation email has been sent to
-    ash@loremcompany.com. Please open it and click the button inside to confirm
-    your subscription. Dismiss message -->
+    <!-- Success message card -->
+    <div
+      class="success-card w-full min-h-screen p-[40px] flex-col gap-6 bg-[var(--White)] relative sm:w-[504px] sm:min-h-0 sm:rounded-[15px] sm:p-[60px]"
+      style="display: none"
+    >
+      <img src="./assets/images/icon-success.svg" alt="" class="w-[60px]" />
+
+      <h1
+        class="text-[40px] sm:text-[50px] font-bold text-[var(--Blue-800)] leading-tight mt-6"
+      >
+        Thanks for subscribing!
+      </h1>
+
+      <p class="text-[var(--Grey)] text-[16px] mt-4">
+        A confirmation email has been sent to
+        <span class="confirmed-email font-bold text-[var(--Blue-800)]"
+          >ash@loremcompany.com</span
+        >. Please open it and click the button inside to confirm your
+        subscription.
+      </p>
+ 
+     
+      <button
+        class="dismiss-btn text-white font-bold p-4 rounded-[10px] cursor-pointer bg-[var(--Blue-800)] transition-all w-full absolute bottom-[40px] left-[40px] right-[40px] sm:static sm:bottom-auto sm:left-auto sm:right-auto sm:mt-6"
+      >
+        Dismiss message
+      </button>
+    </div>
+
+    <script src="./main.js"></script>
   </body>
 </html>
